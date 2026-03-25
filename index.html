@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Japan Family Trip 2026 — Sapporo · Osaka · Tokyo</title>
+<meta name="description" content="15-day family itinerary: Sapporo, Osaka, Tokyo. Mar 26 – Apr 9, 2026." />
+<meta property="og:title" content="Japan Family Trip 2026" />
+<meta property="og:description" content="15-day family itinerary: Sapporo → Osaka → Tokyo" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗾</text></svg>" />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: #0A0A0B; color: #fff; font-family: 'DM Sans', sans-serif; -webkit-font-smoothing: antialiased; }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+  #root { min-height: 100vh; }
+</style>
+<script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useEffect } = React;
+
+const CITIES = {
+  sapporo: { name: "Sapporo", emoji: "🏔️", dates: "Mar 26–30", days: 5, color: "#4FC3F7" },
+  osaka: { name: "Osaka", emoji: "🏯", dates: "Mar 31–Apr 3", days: 4, color: "#FF8A65" },
+  tokyo: { name: "Tokyo", emoji: "🗼", dates: "Apr 4–9", days: 5, color: "#CE93D8" },
+};
+
+const DAYS = [
+  {
+    day: 1, date: "Thu, 26 Mar", title: "Arrival & Settle In", city: "sapporo",
+    activities: [
+      { time: "08:00", title: "Arrive New Chitose Airport", desc: "Ambil luggage, beli Suica card di station.", icon: "✈️" },
+      { time: "09:30", title: "JR New Chitose → Sapporo Station", desc: "Rapid Airport train ~37 min. Beli snacks di convenience store.", icon: "🚃" },
+      { time: "10:30", title: "Check-in Sapporo Hotel by Granbell", desc: "Titip koper kalau kamar belum ready. Istirahat & refresh.", icon: "🏨" },
+      { time: "12:00", title: "Lunch: Aji no Sanpei 味の三平", desc: "INVENTED miso ramen tahun 1955. Kids ramen ¥500! Dewasa ~¥900-1,100. Daimaru Fujii Central 4F.", icon: "🍜", tag: "MUST-TRY" },
+      { time: "14:00", title: "Tanukikoji Shopping Street", desc: "Covered arcade 1km. Window shopping, jajan, beli keperluan trip.", icon: "🛍️" },
+      { time: "15:30", title: "Pokemon Center Sapporo", desc: "Daimaru Sapporo 8F. Tax-free kalau belanja >¥5,500.", icon: "⚡", optional: true },
+      { time: "16:30", title: "Hotel rest + Onsen", desc: "Jet lag management. Hotel onsen & sauna di lantai 25!", icon: "♨️" },
+      { time: "18:00", title: "Dinner: Kaitenzushi Toriton", desc: "Lokal favorit! Touchscreen English, booth seats. Dekkai Botan Ebi showstopper. ~¥1,500-2,000/orang.", icon: "🍣", tag: "LOCAL FAV" },
+    ]
+  },
+  {
+    day: 2, date: "Fri, 27 Mar", title: "Asahiyama Zoo Day Trip", city: "sapporo",
+    activities: [
+      { time: "08:00", title: "Klook Tour Departure", desc: "Asahiyama Zoo Classic Day Trip dari Sapporo.", icon: "🚌" },
+      { time: "10:30", title: "Asahiyama Zoo", desc: "Salah satu zoo terbaik di Jepang. Penguin walk, polar bears, red pandas!", icon: "🐧", tag: "HIGHLIGHT" },
+      { time: "12:30", title: "Lunch di area zoo", desc: "Bawa bekal atau beli di food court zoo.", icon: "🍱" },
+      { time: "13:30", title: "Ken & Mary Tree", desc: "Iconic poplar tree dari iklan Nissan Skyline 70an.", icon: "🌲" },
+      { time: "14:00", title: "Shirahige Falls", desc: "Air terjun biru ke Biei Blue River. Lihat dari jembatan.", icon: "💧" },
+      { time: "14:30", title: "Shirogane Blue Pond", desc: "Kolam biru turquoise yang viral. Foto wajib!", icon: "📸", tag: "VIRAL" },
+      { time: "15:30", title: "Ningle Terrace", desc: "Craft village di hutan, log cabin handmade goods. Fairy tale vibes.", icon: "🏡" },
+      { time: "17:30", title: "Dinner: Ebisoba Ichigen", desc: "Shrimp ramen, broth pink! ~¥780-1,100. Near Susukino.", icon: "🍜" },
+    ]
+  },
+  {
+    day: 3, date: "Sat, 28 Mar", title: "Otaru Day Trip", city: "sapporo",
+    activities: [
+      { time: "08:30", title: "JR Sapporo → Otaru", desc: "~40 min. Pemandangan pantai dari kereta.", icon: "🚃" },
+      { time: "09:30", title: "Otaru Canal", desc: "Foto iconic canal. Morning light bagus!", icon: "📸" },
+      { time: "10:30", title: "Otaru Music Box Museum", desc: "Anak bisa customize music box sendiri!", icon: "🎵" },
+      { time: "12:00", title: "Lunch: Otaru Sushi-dori", desc: "Fresh sushi langsung dari pelabuhan.", icon: "🍣" },
+      { time: "13:30", title: "Otaru Aquarium", desc: "Penguin parade, dolphin show, sea lion show. ~2 jam.", icon: "🐬" },
+      { time: "15:30", title: "LeTAO Main Store", desc: "Double fromage cheesecake. Wajib beli oleh-oleh!", icon: "🧁", tag: "MUST-BUY" },
+      { time: "16:00", title: "Sakaimachi Street", desc: "Glass workshops, candy shops, souvenirs.", icon: "🛍️" },
+      { time: "17:00", title: "JR back + Dinner options", desc: "Ebisoba Ichigen atau Ramen Sora di Tanukikoji.", icon: "🍜" },
+    ]
+  },
+  {
+    day: 4, date: "Sun, 29 Mar", title: "Hill of Buddha + Shiroi Koibito", city: "sapporo",
+    activities: [
+      { time: "08:15", title: "Metro → Makomanai Station", desc: "Nanboku Line ~20 min. Cari Bus Stop No. 2.", icon: "🚇" },
+      { time: "09:00", title: "Bus 108 → Cemetery", desc: "~25 min. Bus 1x per jam — jangan telat!", icon: "🚌", tag: "⚠️ TIMING" },
+      { time: "09:30", title: "Moai & Stonehenge Replicas", desc: "Foto sambil nunggu Buddha Hall buka jam 10:00.", icon: "🗿" },
+      { time: "10:00", title: "Hill of Buddha (Atama Daibutsu)", desc: "Karya Tadao Ando. Water garden + tunnel 40m → Buddha 13.5m. ¥500/dewasa, anak gratis.", icon: "🙏", tag: "HIGHLIGHT" },
+      { time: "11:30", title: "Bus balik Makomanai", desc: "Cek jadwal! Last bus ~14:00.", icon: "🚌" },
+      { time: "14:00", title: "Shiroi Koibito Park", desc: "Chocolate factory & museum. Cookie workshop ~1 jam!", icon: "🍪" },
+      { time: "16:30", title: "Oleh-oleh shopping", desc: "Royce, Marusei butter sandwich di Stellar Place.", icon: "🛍️" },
+      { time: "18:00", title: "Dinner: Soup Curry GARAKU", desc: "TripAdvisor 4.5! ADA KIDS MENU. Spice level 0 = no heat. ~¥1,300-1,800.", icon: "🍛", tag: "TOP RATED" },
+    ]
+  },
+  {
+    day: 5, date: "Mon, 30 Mar", title: "Last Day Sapporo", city: "sapporo",
+    activities: [
+      { time: "08:30", title: "Nijo Market: Ohiso breakfast", desc: "30+ jenis kaisendon. Three-color bowl ~¥2,500-3,800.", icon: "🐟" },
+      { time: "10:00", title: "Odori Park & TV Tower", desc: "Jalan santai, naik observation deck.", icon: "🗼" },
+      { time: "11:30", title: "Hokkaido University Campus", desc: "Poplar tree avenue. Suasana tenang. ~30 min walk.", icon: "🌳" },
+      { time: "12:30", title: "Lunch: Sapporo Beer Garden", desc: "All-you-can-eat 100min ~¥3,400-4,000. Ada chicken & pork! RESERVE!", icon: "🍺", tag: "RESERVE!" },
+      { time: "14:30", title: "TAKKYUBIN: kirim koper ke Osaka", desc: "~¥2,500-3,000/koper, sampai next day. Besok cuma bawa backpack!", icon: "📦", tag: "IMPORTANT" },
+      { time: "15:30", title: "Last-minute shopping", desc: "Royce, Shiroi Koibito, Marusei. Stellar Place / Tanukikoji.", icon: "🛍️" },
+      { time: "17:30", title: "Farewell: Ganso Ramen Yokocho", desc: "17 ramen shops dalam 1 gang! Coba Teshikaga Ramen. ~¥760-1,200.", icon: "🍜" },
+    ]
+  },
+  {
+    day: 6, date: "Tue, 31 Mar", title: "Fly to Osaka", city: "osaka",
+    activities: [
+      { time: "08:00", title: "Check-out + morning free", desc: "Koper udah dikirim! Cuma bawa backpack.", icon: "🎒" },
+      { time: "11:00", title: "JR Rapid → New Chitose Airport", desc: "~37 min. Arrive 11:40.", icon: "🚃" },
+      { time: "11:45", title: "Explore New Chitose Airport", desc: "Doraemon Sky Park, Royce Chocolate World, ramen street!", icon: "✈️" },
+      { time: "13:45", title: "Flight → Kansai (KIX)", desc: "~2.5 jam. Arrive 16:05.", icon: "✈️" },
+      { time: "16:45", title: "Nankai Rapi:t → Namba", desc: "Express ~40 min langsung ke Namba.", icon: "🚃" },
+      { time: "17:30", title: "Check-in Grids Premium Namba", desc: "1 min dari Namba Station Exit 6.", icon: "🏨" },
+      { time: "18:30", title: "Dotonbori night walk!", desc: "Glico Man, neon lights. Kogaryu takoyaki (Michelin Bib, ¥600/10pcs).", icon: "🏮", tag: "ICONIC" },
+      { time: "19:30", title: "Dinner: Ajinoya okonomiyaki", desc: "Michelin Bib Gourmand! Order sambil antri = makanan langsung ready. ~¥1,000-1,800.", icon: "🥞", tag: "MICHELIN" },
+    ]
+  },
+  {
+    day: 7, date: "Wed, 1 Apr", title: "Aquarium & Tempozan", city: "osaka",
+    activities: [
+      { time: "09:30", title: "Osaka Aquarium Kaiyukan", desc: "Whale shark tank, jellyfish, penguins. Anak bakal amazed!", icon: "🐋", tag: "HIGHLIGHT" },
+      { time: "12:00", title: "Lunch: Tempozan Marketplace", desc: "Food court + Takoyaki museum.", icon: "🍽️" },
+      { time: "13:30", title: "Tempozan Giant Ferris Wheel", desc: "View Osaka Bay!", icon: "🎡" },
+      { time: "14:30", title: "Legoland Discovery Center", desc: "Indoor Lego playground, rides, 4D cinema. Perfect buat anak!", icon: "🧱" },
+      { time: "16:45", title: "DenDen Town — Pokemon TCG", desc: "Hobby Station & Mandarake: vintage & rare cards.", icon: "⚡", optional: true },
+      { time: "17:30", title: "Dinner: Kushikatsu Daruma", desc: "Sejak 1929! Deep-fried skewers. NO double dip! ~¥1,500-3,000.", icon: "🍢" },
+      { time: "18:30", title: "Ura-Namba backstreets", desc: "Hidden gem izakaya area. 551 Horai butaman!", icon: "🏮", tag: "HIDDEN GEM" },
+    ]
+  },
+  {
+    day: 8, date: "Thu, 2 Apr", title: "Castle & Cherry Blossom", city: "osaka",
+    activities: [
+      { time: "09:00", title: "Osaka Castle", desc: "Cherry blossom season! Naik ke observation deck.", icon: "🏯", tag: "SAKURA 🌸" },
+      { time: "11:00", title: "Nishinomaru Garden", desc: "Spot terbaik hanami di area kastil. Bawa alas duduk!", icon: "🌸" },
+      { time: "12:30", title: "Lunch: DekaSan Egg Sandwich", desc: "Viral fluffy egg sandwich! ~¥500-1,000. Antri ~15-20 min.", icon: "🥪", tag: "VIRAL" },
+      { time: "14:00", title: "Kuromon Market snack crawl", desc: "Wagyu skewer, tempura, strawberries. ~¥2,000-3,000.", icon: "🍡" },
+      { time: "15:30", title: "Shinsekai district", desc: "Retro district, Tsutenkaku Tower.", icon: "🗼" },
+      { time: "17:00", title: "Hozenji Yokocho", desc: "Stone-paved alley, moss-covered statue. Photo spot!", icon: "📸" },
+      { time: "18:00", title: "Dinner: Torisoba Zagin Niboshi", desc: "Viral chicken ramen. 12 seats, antri cepat ~10-15 min. ~¥800-1,100.", icon: "🍜", tag: "VIRAL" },
+    ]
+  },
+  {
+    day: 9, date: "Fri, 3 Apr", title: "Nara Day Trip & Last Night", city: "osaka",
+    activities: [
+      { time: "08:30", title: "Kintetsu → Nara", desc: "~45 min direct dari Namba.", icon: "🚃" },
+      { time: "09:30", title: "Nara Park — Deer feeding!", desc: "Beli shika senbei ¥200. Anak pasti excited!", icon: "🦌", tag: "KID FAV" },
+      { time: "11:00", title: "Todai-ji Temple", desc: "Great Buddha! Ada pillar hole buat anak lewat.", icon: "🙏" },
+      { time: "12:00", title: "Lunch: Naramachi area", desc: "Traditional machiya streets. Udon atau set meal.", icon: "🍽️" },
+      { time: "13:30", title: "Kasuga Taisha Shrine", desc: "Stone lanterns path, beautiful walk.", icon: "⛩️" },
+      { time: "16:00", title: "Kintetsu back to Osaka", desc: "~45 min.", icon: "🚃" },
+      { time: "17:30", title: "Packing + TAKKYUBIN ke Tokyo", desc: "Kirim koper! Besok Shinkansen cuma backpack.", icon: "📦", tag: "IMPORTANT" },
+      { time: "19:00", title: "Last dinner: Hokkyokusei", desc: "INVENTED omurice sejak 1922! Paling kid-friendly. ~¥720-1,500. Japanese garden!", icon: "🍳", tag: "LEGENDARY" },
+    ]
+  },
+  {
+    day: 10, date: "Sat, 4 Apr", title: "Shinkansen + Ueno Hanami", city: "tokyo",
+    activities: [
+      { time: "08:00", title: "Check-out Grids Premium", desc: "Koper udah dikirim! Backpack aja.", icon: "🎒" },
+      { time: "08:45", title: "Shinkansen Nozomi → Tokyo", desc: "~2.5 jam. Reserved seats recommended.", icon: "🚄" },
+      { time: "12:00", title: "Check-in MONday Premium Ueno", desc: "Drop luggage, freshen up.", icon: "🏨" },
+      { time: "13:00", title: "Lunch: Tonkatsu Yamabe", desc: "Budget legend! Full set cuma ¥800. Cash only.", icon: "🍖" },
+      { time: "14:00", title: "Ueno Park — Hanami!", desc: "Peak sakura! Bawa alas duduk & bento. Piknik!", icon: "🌸", tag: "SAKURA 🌸" },
+      { time: "16:30", title: "Ameyoko Market", desc: "Street market under tracks. Snacks & oleh-oleh murah.", icon: "🛍️" },
+      { time: "17:30", title: "Nezu Shrine — Azalea Festival", desc: "3,000 semak azalea! Free entry. Perfect golden hour.", icon: "🌺" },
+      { time: "18:30", title: "Dinner: Juraku", desc: "Family safety net! Omurice, hamburger steak, spaghetti. High chairs. ~¥1,500.", icon: "🍽️" },
+    ]
+  },
+  {
+    day: 11, date: "Sun, 5 Apr", title: "Tsukiji + Asakusa & Skytree", city: "tokyo",
+    activities: [
+      { time: "08:00", title: "Tsukiji Outer Market breakfast", desc: "Tamagoyaki ¥100-500, ichigo daifuku ¥300-500, grilled scallops ¥1,000. CASH!", icon: "🐟", tag: "MUST-TRY" },
+      { time: "10:30", title: "Senso-ji Temple", desc: "Kuil paling iconic Tokyo. Kaminarimon gate.", icon: "⛩️" },
+      { time: "11:15", title: "Nakamise-dori Street", desc: "Ningyo-yaki, senbei, ice cream. Souvenirs.", icon: "🛍️" },
+      { time: "12:00", title: "Lunch: Daikokuya Bekkan", desc: "ANNEX = less wait! Tendon ~¥3,300. Sejak 1887.", icon: "🍤" },
+      { time: "14:00", title: "Tokyo Skytree", desc: "350m observation deck. View seluruh Tokyo.", icon: "🗼" },
+      { time: "15:00", title: "Sumida Aquarium", desc: "Jellyfish & penguin sections. Compact tapi bagus.", icon: "🪼" },
+      { time: "17:00", title: "REST TIME at hotel", desc: "Recharge 1-2 jam. Biarkan anak istirahat.", icon: "😴" },
+      { time: "19:00", title: "Dinner: Ramen Kamo to Negi", desc: "Tabelog 3.7! Duck shoyu ramen. Di depan hotel. ~¥1,000-1,500.", icon: "🍜", tag: "TOP RATED" },
+    ]
+  },
+  {
+    day: 12, date: "Mon, 6 Apr", title: "Shibuya & Harajuku", city: "tokyo",
+    activities: [
+      { time: "09:00", title: "Meiji Shrine", desc: "Serene forest walk di tengah kota. Free.", icon: "⛩️" },
+      { time: "10:30", title: "Yoyogi Park", desc: "Cherry blossom juga di sini!", icon: "🌸" },
+      { time: "11:30", title: "Takeshita Street, Harajuku", desc: "Crepes, cotton candy, kawaii goods!", icon: "🍬" },
+      { time: "12:00", title: "I'm Donut? Harajuku", desc: "Paling viral di Tokyo! Ultra-soft. Coba custard & pistachio.", icon: "🍩", tag: "VIRAL" },
+      { time: "14:00", title: "Omotesando Avenue", desc: "Comme des Garçons, A Bathing Ape, Issey Miyake.", icon: "👔" },
+      { time: "15:30", title: "Shibuya Crossing", desc: "World's busiest crossing!", icon: "🚶" },
+      { time: "16:00", title: "Shibuya Sky", desc: "Open-air rooftop 230m. Sunset view! Book online.", icon: "🌅", tag: "BOOK AHEAD" },
+      { time: "17:30", title: "Don Quijote MEGAdonki", desc: "7 lantai tax-free! Skincare, snacks, souvenirs. BORONG!", icon: "🛒" },
+      { time: "19:00", title: "Dinner: Ichiran Shibuya", desc: "Individual flavor booths! Customization form. ~¥1,000-1,500.", icon: "🍜" },
+    ]
+  },
+  {
+    day: 13, date: "Tue, 7 Apr", title: "Tokyo Disneyland", city: "tokyo",
+    activities: [
+      { time: "07:00", title: "Berangkat ke Disneyland", desc: "JR Keiyo Line Tokyo → Maihama ~15 min.", icon: "🚃" },
+      { time: "08:15", title: "Monsters, Inc. / Buzz Lightyear", desc: "Interactive rides! Antrian pagi pendek.", icon: "🎢" },
+      { time: "09:30", title: "Fantasyland", desc: "It's a Small World, Pooh's Hunny Hunt — ride terbaik!", icon: "🏰", tag: "HIGHLIGHT" },
+      { time: "11:00", title: "Adventureland", desc: "Pirates of the Caribbean, Jungle Cruise.", icon: "🏴‍☠️" },
+      { time: "12:00", title: "Lunch di Disneyland", desc: "Themed restaurants. ~¥2,000-3,000/orang.", icon: "🍽️" },
+      { time: "13:30", title: "Toontown", desc: "Playground, meet & greet Mickey!", icon: "🐭" },
+      { time: "15:00", title: "Tomorrowland", desc: "Space Mountain, Star Tours. Height req 102cm.", icon: "🚀" },
+      { time: "16:30", title: "Parade / Show", desc: "Cek jadwal hari itu di app.", icon: "🎉" },
+      { time: "19:00", title: "Dinner + back to Ueno", desc: "Ikspiari Mall lebih murah. JR back ~30 min.", icon: "🏠" },
+    ]
+  },
+  {
+    day: 14, date: "Wed, 8 Apr", title: "Recovery: teamLab + Ginza", city: "tokyo",
+    activities: [
+      { time: "09:00", title: "Sleep in! Slow morning", desc: "No rush. Sarapan di hotel atau konbini.", icon: "😴" },
+      { time: "10:30", title: "teamLab Borderless", desc: "Immersive digital art. BOOK ONLINE! Sering sold out.", icon: "🎨", tag: "BOOK AHEAD" },
+      { time: "13:00", title: "Lunch: Azabudai Hills", desc: "Food court or restaurants.", icon: "🍽️" },
+      { time: "14:30", title: "Ginza Shopping", desc: "Uniqlo 12 lantai, GU, Zara. Ginza Six & Mitsukoshi.", icon: "🛍️" },
+      { time: "16:00", title: "Matsumoto Kiyoshi — Drugstore!", desc: "Last chance borong skincare, supplements. Tax-free!", icon: "💊", tag: "SHOPPING" },
+      { time: "17:00", title: "Tokyo Station Character Street", desc: "Ghibli, Sanrio, Tomica. Tokyo Banana, KitKat limited.", icon: "🎁" },
+      { time: "18:30", title: "Final packing", desc: "CEK WEIGHT LUGGAGE! Beli koper tambahan kalau perlu.", icon: "🧳", tag: "IMPORTANT" },
+      { time: "19:30", title: "Last dinner: Kura Sushi", desc: "Capsule toy tiap 5 piring! ¥100-150/plate. Reserve via app.", icon: "🍣" },
+    ]
+  },
+  {
+    day: 15, date: "Thu, 9 Apr", title: "Departure", city: "tokyo",
+    activities: [
+      { time: "07:00", title: "Check-out MONday Premium", desc: "Final check semua barang.", icon: "🏨" },
+      { time: "07:15", title: "Keisei Skyliner → Narita", desc: "~41 min direct. Paling convenient dari Ueno!", icon: "🚃" },
+      { time: "08:00", title: "Narita Airport Terminal 1", desc: "Singapore Airlines. Check-in & immigration.", icon: "✈️" },
+      { time: "08:30", title: "Last tax-free shopping", desc: "Royce, KitKat, Tokyo Banana — last chance!", icon: "🛍️" },
+      { time: "10:55", title: "Flight → Jakarta", desc: "Selamat jalan! ⚠️ Cek jadwal final (rescheduled tag).", icon: "✈️", tag: "CHECK!" },
+    ]
+  },
+];
+
+const HOTELS = [
+  { name: "Sapporo Hotel by Granbell", dates: "Mar 26–30", nights: 5, city: "Sapporo", access: "7 min walk from JR Sapporo Station North Exit", tel: "Check booking" },
+  { name: "Grids Premium Hotel Osaka Namba", dates: "Mar 31–Apr 3", nights: 4, city: "Osaka", access: "1 min walk from Namba Station Exit 6", tel: "+81 (0)6-6641-5801" },
+  { name: "hotel MONday Premium Ueno Okachimachi", dates: "Apr 4–8", nights: 5, city: "Tokyo", access: "1 min walk from Naka-Okachimachi Station Exit 1", tel: "+81 (0)3-5816-8681" },
+];
+
+const BUDGET = {
+  sapporo: { total: "¥83,000", idr: "Rp 8.3 jt", items: ["Makan 5 hari: ¥37,500", "Transport lokal: ¥7,500", "Klook Zoo Tour: ¥27,000", "Otaru Aquarium: ¥3,500", "Hill of Buddha: ¥1,000", "Shiroi Koibito: ¥2,000"] },
+  osaka: { total: "¥112,000", idr: "Rp 11.2 jt", items: ["Flight Sap→Osa: ¥45,000", "Makan 4 hari: ¥36,000", "Kaiyukan: ¥6,400", "Legoland: ¥7,000", "Transport: ¥7,200", "Takkyubin: ¥5,000"] },
+  tokyo: { total: "¥149,000", idr: "Rp 14.9 jt", items: ["Shinkansen: ¥28,000", "Makan 5 hari: ¥45,000", "Disneyland: ¥26,500", "teamLab: ¥11,100", "Shibuya Sky: ¥5,400", "Transport: ¥12,000"] },
+};
+
+const TRANSPORT = [
+  { section: "Sapporo", color: "#4FC3F7", routes: [
+    { from: "New Chitose Airport", to: "Sapporo Station", line: "JR Rapid Airport", dur: "37 min", price: "¥1,150" },
+    { from: "Sapporo Station", to: "Makomanai Station", line: "Metro Nanboku", dur: "20 min", price: "¥290" },
+    { from: "Makomanai", to: "Hill of Buddha", line: "Bus 108", dur: "25 min", price: "¥500" },
+    { from: "Sapporo Station", to: "Otaru Station", line: "JR Hakodate", dur: "40 min", price: "¥750" },
+    { from: "Sapporo", to: "New Chitose", line: "JR Rapid Airport", dur: "37 min", price: "¥1,150" },
+  ]},
+  { section: "Osaka", color: "#FF8A65", routes: [
+    { from: "Kansai Airport", to: "Namba", line: "Nankai Rapi:t", dur: "40 min", price: "¥1,290" },
+    { from: "Namba", to: "Osakako (Kaiyukan)", line: "Metro Chuo", dur: "20 min", price: "¥290" },
+    { from: "Namba", to: "Osaka Castle", line: "Metro Chuo/Tani", dur: "15 min", price: "¥230" },
+    { from: "Namba", to: "Nara", line: "Kintetsu", dur: "45 min", price: "¥600" },
+    { from: "Namba", to: "Shin-Osaka", line: "Midosuji", dur: "15 min", price: "¥280" },
+  ]},
+  { section: "Osaka → Tokyo", color: "#AB47BC", routes: [
+    { from: "Shin-Osaka", to: "Tokyo Station", line: "Shinkansen Nozomi", dur: "2.5 hr", price: "¥14,000" },
+  ]},
+  { section: "Tokyo", color: "#CE93D8", routes: [
+    { from: "Ueno", to: "Tsukiji", line: "Metro Hibiya", dur: "15 min", price: "¥180" },
+    { from: "Ueno", to: "Asakusa", line: "Metro Ginza", dur: "5 min", price: "¥180" },
+    { from: "Ueno", to: "Shibuya", line: "JR Yamanote", dur: "30 min", price: "¥200" },
+    { from: "Tokyo Sta.", to: "Maihama (Disney)", line: "JR Keiyo", dur: "15 min", price: "¥230" },
+    { from: "Ueno", to: "Ginza", line: "Metro Ginza", dur: "10 min", price: "¥180" },
+    { from: "Ueno", to: "Narita Airport", line: "Keisei Skyliner", dur: "41 min", price: "¥2,520" },
+  ]},
+];
+
+const TIPS = [
+  { icon: "💳", title: "Suica Card", text: "Beli di airport. Tap semua transport. Anak 6th belum SD = free." },
+  { icon: "📦", title: "Takkyubin", text: "Kirim koper antar hotel ~¥2,500/koper. Game-changer sama anak kecil!" },
+  { icon: "🌸", title: "Sakura", text: "Peak di Osaka & Tokyo awal April. Sapporo belum mekar (biasanya Mei)." },
+  { icon: "💴", title: "Cash", text: "Banyak cash-only! Withdraw di 7-Eleven ATM. Siapkan ¥10,000-20,000/hari." },
+  { icon: "🧥", title: "Cuaca", text: "Sapporo: 2–8°C (thermal + down jacket!). Osaka/Tokyo: 10–18°C, layer." },
+  { icon: "📱", title: "Apps", text: "Google Maps, Translate, Suica, Disney Resort, teamLab — download semua!" },
+  { icon: "🚽", title: "Toilet", text: "大 = big flush, 小 = small flush, おしり = bidet. Ajarin anak dulu!" },
+  { icon: "🎌", title: "Etiquette", text: "No tip. No makan sambil jalan. Antri rapi. Bicara pelan di kereta." },
+];
+
+const CHECKLIST_ITEMS = [
+  { cat: "Booking", items: ["Confirm flight Tokyo→Jakarta (rescheduled!)", "Book teamLab Borderless tickets", "Book Tokyo Disneyland tickets", "Book Shibuya Sky tickets"] },
+  { cat: "Sebelum Berangkat", items: ["Beli eSIM / pocket WiFi", "Beli travel insurance", "Download semua apps", "Hitung: JR Pass atau tidak?", "Siapkan JPY cash plan", "Print semua booking confirmations", "Cek baggage allowance Singapore Airlines"] },
+  { cat: "Packing", items: ["Passport + fotokopi", "Thermal + down jacket + beanie + gloves", "Layer clothing Osaka/Tokyo", "Comfortable walking shoes", "Foldable tote bag / empty koper", "Power adapter (Type A, 100V)", "Portable charger", "Obat-obatan & P3K anak", "Timbangan portable"] },
+];
+
+const TAG_COLORS = {
+  "HIGHLIGHT": { bg: "#FFF3E0", text: "#E65100", border: "#FFB74D" },
+  "MUST-TRY": { bg: "#E8F5E9", text: "#2E7D32", border: "#81C784" },
+  "VIRAL": { bg: "#FCE4EC", text: "#C62828", border: "#EF9A9A" },
+  "ICONIC": { bg: "#E8EAF6", text: "#283593", border: "#9FA8DA" },
+  "MICHELIN": { bg: "#FFF8E1", text: "#F57F17", border: "#FFD54F" },
+  "LOCAL FAV": { bg: "#E0F7FA", text: "#00695C", border: "#80DEEA" },
+  "TOP RATED": { bg: "#FFF3E0", text: "#E65100", border: "#FFB74D" },
+  "MUST-BUY": { bg: "#E8F5E9", text: "#2E7D32", border: "#81C784" },
+  "HIDDEN GEM": { bg: "#F3E5F5", text: "#6A1B9A", border: "#CE93D8" },
+  "LEGENDARY": { bg: "#FFF8E1", text: "#F57F17", border: "#FFD54F" },
+  "KID FAV": { bg: "#E1F5FE", text: "#0277BD", border: "#81D4FA" },
+  "SAKURA 🌸": { bg: "#FCE4EC", text: "#AD1457", border: "#F48FB1" },
+  "IMPORTANT": { bg: "#FFEBEE", text: "#B71C1C", border: "#EF9A9A" },
+  "BOOK AHEAD": { bg: "#E8EAF6", text: "#1A237E", border: "#9FA8DA" },
+  "SHOPPING": { bg: "#F1F8E9", text: "#33691E", border: "#AED581" },
+  "RESERVE!": { bg: "#FFEBEE", text: "#B71C1C", border: "#EF9A9A" },
+  "CHECK!": { bg: "#FFEBEE", text: "#B71C1C", border: "#EF9A9A" },
+  "⚠️ TIMING": { bg: "#FFF3E0", text: "#E65100", border: "#FFB74D" },
+};
+
+function TagBadge({ tag }) {
+  const c = TAG_COLORS[tag] || { bg: "#F5F5F5", text: "#616161", border: "#BDBDBD" };
+  return (
+    <span style={{
+      display: "inline-block", fontSize: 10, fontWeight: 700, letterSpacing: 0.5,
+      padding: "2px 8px", borderRadius: 4, marginLeft: 8,
+      background: c.bg, color: c.text, border: `1px solid ${c.border}`,
+      fontFamily: "'DM Sans', sans-serif", verticalAlign: "middle",
+    }}>{tag}</span>
+  );
+}
+
+function ActivityCard({ a, isLast }) {
+  return (
+    <div style={{ display: "flex", gap: 12, position: "relative", paddingBottom: isLast ? 0 : 16 }}>
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", minWidth: 32 }}>
+        <div style={{
+          width: 32, height: 32, borderRadius: 8, display: "flex", alignItems: "center",
+          justifyContent: "center", fontSize: 16, background: "rgba(255,255,255,0.06)", flexShrink: 0,
+        }}>{a.icon}</div>
+        {!isLast && <div style={{ width: 1, flex: 1, background: "rgba(255,255,255,0.08)", marginTop: 4 }} />}
+      </div>
+      <div style={{ flex: 1, paddingBottom: isLast ? 0 : 4 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+          <span style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", fontFamily: "'JetBrains Mono', monospace", fontWeight: 500, minWidth: 42 }}>{a.time}</span>
+          <span style={{
+            fontSize: 14, fontWeight: 600, color: a.optional ? "rgba(255,255,255,0.5)" : "rgba(255,255,255,0.92)",
+            fontFamily: "'DM Sans', sans-serif",
+          }}>{a.title}</span>
+          {a.tag && <TagBadge tag={a.tag} />}
+          {a.optional && <span style={{ fontSize: 10, color: "rgba(255,255,255,0.3)", fontStyle: "italic" }}>optional</span>}
+        </div>
+        <p style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", margin: "4px 0 0 48px", lineHeight: 1.5, fontFamily: "'DM Sans', sans-serif" }}>{a.desc}</p>
+      </div>
+    </div>
+  );
+}
+
+function DayCard({ day, isExpanded, onToggle }) {
+  const cityData = CITIES[day.city];
+  return (
+    <div style={{
+      background: "rgba(255,255,255,0.03)", borderRadius: 12, overflow: "hidden",
+      border: "1px solid rgba(255,255,255,0.06)", marginBottom: 12,
+      transition: "all 0.2s ease",
+    }}>
+      <button onClick={onToggle} style={{
+        width: "100%", display: "flex", alignItems: "center", gap: 12, padding: 16,
+        background: "none", border: "none", cursor: "pointer", textAlign: "left",
+      }}>
+        <div style={{
+          width: 40, height: 40, borderRadius: 10, display: "flex", alignItems: "center",
+          justifyContent: "center", fontSize: 13, fontWeight: 800,
+          background: `linear-gradient(135deg, ${cityData.color}22, ${cityData.color}11)`,
+          color: cityData.color, fontFamily: "'JetBrains Mono', monospace",
+          border: `1px solid ${cityData.color}33`,
+        }}>D{day.day}</div>
+        <div style={{ flex: 1 }}>
+          <div style={{ fontSize: 15, fontWeight: 600, color: "rgba(255,255,255,0.9)", fontFamily: "'DM Sans', sans-serif" }}>{day.title}</div>
+          <div style={{ fontSize: 12, color: "rgba(255,255,255,0.4)", marginTop: 2, fontFamily: "'DM Sans', sans-serif" }}>{day.date} · {day.activities.length} activities</div>
+        </div>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" style={{ transform: isExpanded ? "rotate(180deg)" : "rotate(0)", transition: "transform 0.2s" }}>
+          <path d="M5 8L10 13L15 8" stroke="rgba(255,255,255,0.3)" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      </button>
+      {isExpanded && (
+        <div style={{ padding: "0 16px 16px 16px" }}>
+          <div style={{ height: 1, background: "rgba(255,255,255,0.06)", marginBottom: 16 }} />
+          {day.activities.map((a, i) => (
+            <ActivityCard key={i} a={a} isLast={i === day.activities.length - 1} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function App() {
+  const [activeCity, setActiveCity] = useState("all");
+  const [expandedDays, setExpandedDays] = useState(new Set());
+  const [activeTab, setActiveTab] = useState("itinerary");
+  const [loaded, setLoaded] = useState(false);
+  const [checkedItems, setCheckedItems] = useState({});
+
+  useEffect(() => { setLoaded(true); }, []);
+
+  const toggleDay = (dayNum) => {
+    setExpandedDays(prev => {
+      const next = new Set(prev);
+      next.has(dayNum) ? next.delete(dayNum) : next.add(dayNum);
+      return next;
+    });
+  };
+
+  const filteredDays = activeCity === "all" ? DAYS : DAYS.filter(d => d.city === activeCity);
+
+  const expandAll = () => {
+    const filtered = filteredDays.map(d => d.day);
+    const allExpanded = filtered.every(d => expandedDays.has(d));
+    if (allExpanded) setExpandedDays(new Set());
+    else setExpandedDays(new Set([...expandedDays, ...filtered]));
+  };
+
+  const toggleCheck = (key) => {
+    setCheckedItems(prev => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  return (
+    <div style={{ minHeight: "100vh", background: "#0A0A0B", color: "white", fontFamily: "'DM Sans', sans-serif" }}>
+      
+      {/* Hero */}
+      <div style={{
+        padding: "48px 24px 32px", textAlign: "center", position: "relative", overflow: "hidden",
+        background: "linear-gradient(180deg, rgba(206,147,216,0.08) 0%, transparent 100%)",
+      }}>
+        <div style={{
+          position: "absolute", top: -60, left: "50%", transform: "translateX(-50%)",
+          width: 400, height: 400, borderRadius: "50%",
+          background: "radial-gradient(circle, rgba(206,147,216,0.06) 0%, transparent 70%)",
+          pointerEvents: "none",
+        }} />
+        <div style={{
+          fontSize: 12, fontWeight: 600, letterSpacing: 3, color: "rgba(255,255,255,0.3)",
+          textTransform: "uppercase", marginBottom: 12, fontFamily: "'JetBrains Mono', monospace",
+          opacity: loaded ? 1 : 0, transform: loaded ? "translateY(0)" : "translateY(10px)",
+          transition: "all 0.6s ease 0.1s",
+        }}>Family Trip 2026</div>
+        <h1 style={{
+          fontSize: "clamp(32px, 8vw, 48px)", fontWeight: 800, margin: "0 0 8px",
+          background: "linear-gradient(135deg, #fff 0%, rgba(255,255,255,0.6) 100%)",
+          WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent",
+          lineHeight: 1.1, letterSpacing: -1,
+          opacity: loaded ? 1 : 0, transform: loaded ? "translateY(0)" : "translateY(10px)",
+          transition: "all 0.6s ease 0.2s",
+        }}>Japan</h1>
+        <div style={{
+          fontSize: 14, color: "rgba(255,255,255,0.4)", fontWeight: 400,
+          display: "flex", alignItems: "center", justifyContent: "center", gap: 8, flexWrap: "wrap",
+          opacity: loaded ? 1 : 0, transition: "all 0.6s ease 0.3s",
+        }}>
+          <span>26 Mar – 9 Apr</span>
+          <span style={{ color: "rgba(255,255,255,0.15)" }}>·</span>
+          <span>15 days</span>
+          <span style={{ color: "rgba(255,255,255,0.15)" }}>·</span>
+          <span>2 Adults + 1 Child</span>
+        </div>
+        <div style={{
+          display: "flex", justifyContent: "center", gap: 8, marginTop: 24, flexWrap: "wrap",
+          opacity: loaded ? 1 : 0, transition: "all 0.6s ease 0.4s",
+        }}>
+          {Object.entries(CITIES).map(([key, c]) => (
+            <div key={key} style={{
+              display: "flex", alignItems: "center", gap: 6, padding: "6px 14px",
+              borderRadius: 20, background: "rgba(255,255,255,0.04)",
+              border: "1px solid rgba(255,255,255,0.08)", fontSize: 13,
+            }}>
+              <span>{c.emoji}</span>
+              <span style={{ color: c.color, fontWeight: 600 }}>{c.name}</span>
+              <span style={{ color: "rgba(255,255,255,0.3)", fontSize: 11 }}>{c.days}d</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Nav Tabs */}
+      <div style={{
+        display: "flex", justifyContent: "center", gap: 4, padding: "0 16px",
+        marginBottom: 24, position: "sticky", top: 0, zIndex: 100,
+        background: "linear-gradient(180deg, #0A0A0B 80%, transparent 100%)",
+        paddingTop: 12, paddingBottom: 16,
+      }}>
+        {["itinerary", "hotels", "transport", "budget", "tips"].map(tab => (
+          <button key={tab} onClick={() => setActiveTab(tab)} style={{
+            padding: "8px 14px", borderRadius: 8, border: "none", cursor: "pointer",
+            fontSize: 13, fontWeight: 600, fontFamily: "'DM Sans', sans-serif",
+            background: activeTab === tab ? "rgba(255,255,255,0.1)" : "transparent",
+            color: activeTab === tab ? "white" : "rgba(255,255,255,0.35)",
+            transition: "all 0.15s", textTransform: "capitalize",
+          }}>{tab}</button>
+        ))}
+      </div>
+
+      <div style={{ maxWidth: 640, margin: "0 auto", padding: "0 16px 80px" }}>
+
+        {/* ITINERARY */}
+        {activeTab === "itinerary" && (
+          <React.Fragment>
+            <div style={{ display: "flex", gap: 6, marginBottom: 16, flexWrap: "wrap", alignItems: "center" }}>
+              <button onClick={() => setActiveCity("all")} style={{
+                padding: "6px 14px", borderRadius: 6, border: "1px solid",
+                borderColor: activeCity === "all" ? "rgba(255,255,255,0.2)" : "rgba(255,255,255,0.06)",
+                background: activeCity === "all" ? "rgba(255,255,255,0.08)" : "transparent",
+                color: activeCity === "all" ? "white" : "rgba(255,255,255,0.35)",
+                fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: "'DM Sans', sans-serif",
+              }}>All</button>
+              {Object.entries(CITIES).map(([key, c]) => (
+                <button key={key} onClick={() => setActiveCity(key)} style={{
+                  padding: "6px 14px", borderRadius: 6, border: "1px solid",
+                  borderColor: activeCity === key ? `${c.color}44` : "rgba(255,255,255,0.06)",
+                  background: activeCity === key ? `${c.color}15` : "transparent",
+                  color: activeCity === key ? c.color : "rgba(255,255,255,0.35)",
+                  fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: "'DM Sans', sans-serif",
+                }}>{c.emoji} {c.name}</button>
+              ))}
+              <button onClick={expandAll} style={{
+                marginLeft: "auto", padding: "6px 10px", borderRadius: 6,
+                border: "1px solid rgba(255,255,255,0.06)", background: "transparent",
+                color: "rgba(255,255,255,0.3)", fontSize: 11, cursor: "pointer",
+                fontFamily: "'DM Sans', sans-serif",
+              }}>
+                {filteredDays.every(d => expandedDays.has(d.day)) ? "Collapse" : "Expand"} all
+              </button>
+            </div>
+            {activeCity === "all" ? (
+              Object.entries(CITIES).map(([key, c]) => {
+                const cityDays = DAYS.filter(d => d.city === key);
+                return (
+                  <div key={key} style={{ marginBottom: 24 }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12, padding: "8px 0" }}>
+                      <span style={{ fontSize: 20 }}>{c.emoji}</span>
+                      <div>
+                        <h2 style={{ fontSize: 18, fontWeight: 700, color: c.color, margin: 0 }}>{c.name}</h2>
+                        <span style={{ fontSize: 12, color: "rgba(255,255,255,0.35)" }}>{c.dates} · {c.days} days</span>
+                      </div>
+                    </div>
+                    {cityDays.map(day => (
+                      <DayCard key={day.day} day={day} isExpanded={expandedDays.has(day.day)} onToggle={() => toggleDay(day.day)} />
+                    ))}
+                  </div>
+                );
+              })
+            ) : (
+              filteredDays.map(day => (
+                <DayCard key={day.day} day={day} isExpanded={expandedDays.has(day.day)} onToggle={() => toggleDay(day.day)} />
+              ))
+            )}
+          </React.Fragment>
+        )}
+
+        {/* HOTELS */}
+        {activeTab === "hotels" && (
+          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+            {HOTELS.map((h, i) => (
+              <div key={i} style={{
+                background: "rgba(255,255,255,0.03)", borderRadius: 12, padding: 20,
+                border: "1px solid rgba(255,255,255,0.06)",
+              }}>
+                <div style={{ fontSize: 16, fontWeight: 700, color: "rgba(255,255,255,0.9)", marginBottom: 4 }}>{h.name}</div>
+                <div style={{ fontSize: 12, color: "rgba(255,255,255,0.35)", marginBottom: 12 }}>{h.dates} · {h.nights} nights · {h.city}</div>
+                <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                  <div style={{ fontSize: 13, color: "rgba(255,255,255,0.5)" }}>📍 {h.access}</div>
+                  <div style={{ fontSize: 13, color: "rgba(255,255,255,0.5)" }}>📞 {h.tel}</div>
+                </div>
+              </div>
+            ))}
+            <div style={{
+              background: "rgba(255,255,255,0.03)", borderRadius: 12, padding: 20,
+              border: "1px solid rgba(255,255,255,0.06)",
+            }}>
+              <div style={{ fontSize: 14, fontWeight: 700, color: "rgba(255,255,255,0.7)", marginBottom: 12 }}>✈️ Flights</div>
+              {[
+                { route: "Bali → Sapporo", date: "25 Mar, 16:40", airline: "EVA Air", note: null },
+                { route: "Sapporo → Osaka", date: "31 Mar, 13:45", airline: "Booked ✔", note: "New Chitose → KIX" },
+                { route: "Tokyo → Jakarta", date: "9 Apr, 10:55", airline: "Singapore Airlines", note: "⚠️ Rescheduled — double check!" },
+              ].map((f, i) => (
+                <div key={i} style={{
+                  display: "flex", justifyContent: "space-between", alignItems: "start",
+                  padding: "8px 0", borderTop: i > 0 ? "1px solid rgba(255,255,255,0.04)" : "none",
+                }}>
+                  <div>
+                    <div style={{ fontSize: 14, fontWeight: 600, color: "rgba(255,255,255,0.8)" }}>{f.route}</div>
+                    <div style={{ fontSize: 12, color: "rgba(255,255,255,0.4)" }}>{f.airline}{f.note ? ` · ${f.note}` : ""}</div>
+                  </div>
+                  <div style={{ fontSize: 12, color: "rgba(255,255,255,0.4)", textAlign: "right", fontFamily: "'JetBrains Mono', monospace" }}>{f.date}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* TRANSPORT */}
+        {activeTab === "transport" && (
+          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            {TRANSPORT.map((s, si) => (
+              <div key={si} style={{
+                background: "rgba(255,255,255,0.03)", borderRadius: 12, padding: 20,
+                border: "1px solid rgba(255,255,255,0.06)",
+              }}>
+                <div style={{ fontSize: 14, fontWeight: 700, color: s.color, marginBottom: 12 }}>{s.section}</div>
+                {s.routes.map((r, ri) => (
+                  <div key={ri} style={{
+                    display: "flex", alignItems: "center", gap: 8, padding: "8px 0",
+                    borderTop: ri > 0 ? "1px solid rgba(255,255,255,0.04)" : "none",
+                    flexWrap: "wrap",
+                  }}>
+                    <div style={{ flex: 1, minWidth: 150 }}>
+                      <span style={{ fontSize: 13, color: "rgba(255,255,255,0.7)", fontWeight: 500 }}>{r.from}</span>
+                      <span style={{ fontSize: 12, color: "rgba(255,255,255,0.25)", margin: "0 6px" }}>→</span>
+                      <span style={{ fontSize: 13, color: "rgba(255,255,255,0.7)", fontWeight: 500 }}>{r.to}</span>
+                    </div>
+                    <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+                      <span style={{
+                        fontSize: 11, color: s.color, background: `${s.color}15`,
+                        padding: "2px 8px", borderRadius: 4, fontWeight: 600,
+                        border: `1px solid ${s.color}33`, fontFamily: "'DM Sans', sans-serif",
+                      }}>{r.line}</span>
+                      <span style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", fontFamily: "'JetBrains Mono', monospace" }}>{r.dur}</span>
+                      <span style={{ fontSize: 12, color: "rgba(255,255,255,0.6)", fontWeight: 600, fontFamily: "'JetBrains Mono', monospace" }}>{r.price}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ))}
+            <div style={{
+              background: "rgba(255,255,255,0.03)", borderRadius: 12, padding: 16,
+              border: "1px solid rgba(255,255,255,0.06)", fontSize: 13,
+              color: "rgba(255,255,255,0.45)", lineHeight: 1.6,
+            }}>
+              💡 <strong style={{ color: "rgba(255,255,255,0.7)" }}>Suica Card:</strong> Tap-in tap-out semua line. Gak perlu hitung harga. Top up di mesin station (ada English). Anak 6th belum SD = free.
+            </div>
+          </div>
+        )}
+
+        {/* BUDGET */}
+        {activeTab === "budget" && (
+          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+            {Object.entries(BUDGET).map(([key, b]) => {
+              const c = CITIES[key];
+              return (
+                <div key={key} style={{
+                  background: "rgba(255,255,255,0.03)", borderRadius: 12, padding: 20,
+                  border: "1px solid rgba(255,255,255,0.06)",
+                }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                      <span style={{ fontSize: 18 }}>{c.emoji}</span>
+                      <span style={{ fontSize: 16, fontWeight: 700, color: c.color }}>{c.name}</span>
+                    </div>
+                    <div style={{ textAlign: "right" }}>
+                      <div style={{ fontSize: 16, fontWeight: 800, color: "rgba(255,255,255,0.9)", fontFamily: "'JetBrains Mono', monospace" }}>{b.total}</div>
+                      <div style={{ fontSize: 11, color: "rgba(255,255,255,0.35)" }}>{b.idr}</div>
+                    </div>
+                  </div>
+                  {b.items.map((item, i) => (
+                    <div key={i} style={{
+                      fontSize: 13, color: "rgba(255,255,255,0.45)", padding: "4px 0",
+                      borderTop: i > 0 ? "1px solid rgba(255,255,255,0.03)" : "none",
+                    }}>{item}</div>
+                  ))}
+                </div>
+              );
+            })}
+            <div style={{
+              background: "linear-gradient(135deg, rgba(206,147,216,0.08), rgba(79,195,247,0.08))",
+              borderRadius: 12, padding: 20, textAlign: "center",
+              border: "1px solid rgba(255,255,255,0.08)",
+            }}>
+              <div style={{ fontSize: 12, color: "rgba(255,255,255,0.4)", marginBottom: 4, textTransform: "uppercase", letterSpacing: 1 }}>Grand Total (tanpa shopping & hotel)</div>
+              <div style={{ fontSize: 28, fontWeight: 800, color: "white", fontFamily: "'JetBrains Mono', monospace" }}>¥344,000</div>
+              <div style={{ fontSize: 14, color: "rgba(255,255,255,0.5)", marginTop: 2 }}>~Rp 34.4 juta</div>
+              <div style={{ fontSize: 12, color: "rgba(255,255,255,0.3)", marginTop: 8 }}>Realistis: ¥400K-500K (~Rp 40-50 jt) + hotel & flight intl</div>
+            </div>
+          </div>
+        )}
+
+        {/* TIPS */}
+        {activeTab === "tips" && (
+          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+            {TIPS.map((tip, i) => (
+              <div key={i} style={{
+                background: "rgba(255,255,255,0.03)", borderRadius: 12, padding: 16,
+                border: "1px solid rgba(255,255,255,0.06)",
+                display: "flex", gap: 12, alignItems: "start",
+              }}>
+                <span style={{ fontSize: 20, flexShrink: 0 }}>{tip.icon}</span>
+                <div>
+                  <div style={{ fontSize: 14, fontWeight: 700, color: "rgba(255,255,255,0.85)", marginBottom: 4 }}>{tip.title}</div>
+                  <div style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", lineHeight: 1.5 }}>{tip.text}</div>
+                </div>
+              </div>
+            ))}
+
+            <div style={{
+              background: "rgba(255,255,255,0.03)", borderRadius: 12, padding: 20,
+              border: "1px solid rgba(255,255,255,0.06)", marginTop: 8,
+            }}>
+              <div style={{ fontSize: 14, fontWeight: 700, color: "rgba(255,255,255,0.7)", marginBottom: 12 }}>🚨 Emergency</div>
+              <div style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", lineHeight: 1.8 }}>
+                Police: 110 · Ambulance: 119<br/>
+                Indonesia Embassy Tokyo: +81-3-3441-4201
+              </div>
+            </div>
+
+            {CHECKLIST_ITEMS.map((cat, ci) => (
+              <div key={ci} style={{
+                background: "rgba(255,255,255,0.03)", borderRadius: 12, padding: 20,
+                border: "1px solid rgba(255,255,255,0.06)",
+              }}>
+                <div style={{ fontSize: 14, fontWeight: 700, color: "rgba(255,255,255,0.7)", marginBottom: 12 }}>✅ {cat.cat}</div>
+                {cat.items.map((item, i) => {
+                  const key = `${ci}-${i}`;
+                  return (
+                    <div key={i} onClick={() => toggleCheck(key)} style={{
+                      display: "flex", alignItems: "center", gap: 8, padding: "6px 0",
+                      borderTop: i > 0 ? "1px solid rgba(255,255,255,0.03)" : "none",
+                      cursor: "pointer", userSelect: "none",
+                    }}>
+                      <div style={{
+                        width: 18, height: 18, borderRadius: 4, flexShrink: 0,
+                        border: checkedItems[key] ? "none" : "1.5px solid rgba(255,255,255,0.15)",
+                        background: checkedItems[key] ? "#4FC3F7" : "transparent",
+                        display: "flex", alignItems: "center", justifyContent: "center",
+                        transition: "all 0.15s",
+                      }}>
+                        {checkedItems[key] && <span style={{ color: "#0A0A0B", fontSize: 12, fontWeight: 800 }}>✓</span>}
+                      </div>
+                      <span style={{
+                        fontSize: 13, color: checkedItems[key] ? "rgba(255,255,255,0.3)" : "rgba(255,255,255,0.55)",
+                        textDecoration: checkedItems[key] ? "line-through" : "none",
+                        transition: "all 0.15s",
+                      }}>{item}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Footer */}
+      <div style={{ textAlign: "center", padding: "24px 16px 40px", fontSize: 11, color: "rgba(255,255,255,0.15)" }}>
+        Andriyanto Family · Japan 2026 🗾
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
